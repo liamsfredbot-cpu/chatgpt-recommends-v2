@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-neiko: "Neiko", ui-sans-serif, system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: "Neiko";
+  src: url("https://chatgpt-recommends-landing.vercel.app/fonts/neiko.otf")
+    format("opentype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-white font-neiko overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-white/20 text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-white to-[#a0a0a0];
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-purple-500 to-blue-500;
+  }
+
+  .ambient-glow {
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 50% 50%,
+        rgba(30, 64, 175, 0.08) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 50% 60%,
+        rgba(34, 211, 238, 0.04) 0%,
+        transparent 60%
+      );
+  }
+
+  .ambient-glow-top {
+    background: radial-gradient(
+      ellipse 60% 40% at 50% 0%,
+      rgba(30, 64, 175, 0.06) 0%,
+      transparent 70%
+    );
+  }
+
+  .ambient-glow-bottom {
+    background: radial-gradient(
+      ellipse 60% 30% at 50% 100%,
+      rgba(30, 64, 175, 0.06) 0%,
+      transparent 70%
+    );
+  }
+
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-[20px] border border-white/5;
+  }
+}
